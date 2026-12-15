@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hobbybutiken – syntetiska pysselprodukter för lokalt bruk">
+  <title>Hobbybutiken</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-view="shop" aria-label="Gå till butiken">Hobby<span>butiken</span></button>
+    <nav aria-label="Huvudnavigation">
+      <button data-view="shop">Produkter</button>
+      <button data-view="orders" id="orders-nav" hidden>Beställningar</button>
+      <button data-view="admin" id="admin-nav" hidden>Administration</button>
+      <button data-view="auth" id="auth-button">Logga in</button>
+      <button id="logout-button" hidden>Logga ut</button>
+    </nav>
+  </header>
+  <main>
+    <section id="shop-view" class="view">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Kreativa projekt börjar här</p>
+          <h1>Pyssel som får vardagen att bli lite gladare.</h1>
+        </div>
+        <div class="basket-summary" id="basket-summary">0 varor i varukorgen</div>
+      </div>
+      <div class="toolbar">
+        <h2>Våra produkter</h2>
+        <span id="product-count"></span>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="auth-view" class="view" hidden>
+      <div class="auth-card">
+        <p class="eyebrow">Mitt konto</p>
+        <h1 id="auth-title">Logga in</h1>
+        <div class="segmented" role="tablist">
+          <button id="login-tab" class="active" type="button">Logga in</button>
+          <button id="register-tab" type="button">Skapa konto</button>
+        </div>
+        <form id="auth-form">
+          <label>E-postadress<input type="email" id="auth-email" autocomplete="email" required></label>
+          <label>Lösenord<input type="password" id="auth-password" autocomplete="current-password" minlength="8" required></label>
+          <button class="primary" type="submit" id="auth-submit">Logga in</button>
+        </form>
+        <p id="auth-message" class="message" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="orders-view" class="view" hidden>
+      <div class="toolbar"><h1 id="orders-title">Mina beställningar</h1></div>
+      <div id="order-list" class="order-list"></div>
+    </section>
+
+    <section id="admin-view" class="view" hidden>
+      <div class="toolbar"><h1>Produktadministration</h1></div>
+      <form id="product-form" class="product-form">
+        <input type="hidden" id="product-id">
+        <label>Namn<input id="product-name" required maxlength="160"></label>
+        <label>Beskrivning<textarea id="product-description" required maxlength="5000"></textarea></label>
+        <label>Pris (SEK)<input id="product-price" type="number" min="0.01" step="0.01" required></label>
+        <label class="check"><input id="product-active" type="checkbox" checked> Aktiv</label>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="product-submit">Skapa produkt</button>
+          <button type="button" id="product-cancel" hidden>Avbryt</button>
+        </div>
+      </form>
+      <div id="admin-products" class="table-list"></div>
+    </section>
+  </main>
+
+  <aside id="basket" class="basket" aria-label="Varukorg" hidden>
+    <div class="basket-header"><h2>Varukorg</h2><button id="basket-close" aria-label="Stäng">×</button></div>
+    <div id="basket-items"></div>
+    <button class="primary" id="checkout-button">Lägg beställning</button>
+  </aside>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
